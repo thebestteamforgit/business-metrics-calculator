@@ -10,7 +10,7 @@ ENTRY_POINT = Path(__file__).resolve().parents[1] / "src" / "main.py"
 
 def run_calculator(user_input):
     result = subprocess.run(
-        [sys.executable, str(ENTRY_POINT)],
+        [sys.executable, "-X", "utf8", str(ENTRY_POINT)],
         input=user_input,
         encoding="utf-8",
         capture_output=True,
@@ -37,9 +37,14 @@ def test_main_calculates_selected_metric(user_input, expected):
 @pytest.mark.parametrize(
     "user_input, expected",
     [
-        ("1\nabc\n", "Ошибка:"),
-        ("2\n1.5\n", "Ошибка:"),
-        ("3\n12000\nabc\n", "Ошибка:"),
+        ("1\nabc\n", "Ошибка: Введите число"),
+        ("1\n1500\nabc\n", "Ошибка: Введите число"),
+        ("2\n1.5\n", "Ошибка: Введите целое число"),
+        ("2\n25\nabc\n", "Ошибка: Введите целое число"),
+        ("3\nabc\n", "Ошибка: Введите число"),
+        ("3\n12000\nabc\n", "Ошибка: Введите целое число"),
+        ("1\n\n", "Ошибка: Введите число"),
+        ("2\n\n", "Ошибка: Введите целое число"),
         ("1\n1500\n0\n", "Ошибка: Затраты не могут быть нулевыми"),
         ("2\n25\n0\n", "Ошибка: Посетители не могут быть нулевыми"),
         ("3\n12000\n0\n", "Ошибка: Число заказов не может быть нулевым"),
@@ -47,7 +52,7 @@ def test_main_calculates_selected_metric(user_input, expected):
 )
 def test_main_handles_invalid_input(user_input, expected):
     output = run_calculator(user_input)
-    assert expected in output
+    assert output.endswith(expected + "\n")
 
 
 def test_main_handles_unknown_metric():
