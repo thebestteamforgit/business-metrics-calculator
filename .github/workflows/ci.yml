@@ -29,7 +29,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: tar -czf project.tar.gz src tests docs requirements.txt pytest.ini README.md
+      - run: tar -czf project.tar.gz src tests docs requirements.txt pytest.ini README.md welcome.png
       - uses: actions/upload-artifact@v4
         with:
           name: business-metrics-calculator
