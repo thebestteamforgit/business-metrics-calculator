@@ -17,17 +17,26 @@ def test_conversion_zero_conversions():
 
 
 def test_conversion_negative_visitors():
-    with pytest.raises(ValueError, match="Посетители не могут быть отрицательными"):
+    with pytest.raises(
+        ValueError,
+        match="Посетители не могут быть отрицательными"
+    ):
         calculate_conversion(25, -500)
 
 
 def test_conversion_negative_conversions():
-    with pytest.raises(ValueError, match="Конверсии не могут быть отрицательными"):
+    with pytest.raises(
+        ValueError,
+        match="Конверсии не могут быть отрицательными"
+    ):
         calculate_conversion(-5, 500)
 
 
 def test_conversion_exceeds_visitors():
-    with pytest.raises(ValueError, match="Конверсии не могут превышать число посетителей"):
+    with pytest.raises(
+        ValueError,
+        match="Конверсии не могут превышать число посетителей"
+    ):
         calculate_conversion(600, 500)
 
 
