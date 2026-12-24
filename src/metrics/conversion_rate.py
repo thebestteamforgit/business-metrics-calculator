@@ -1,5 +1,8 @@
 def calculate_conversion(conversions: int, visitors: int) -> float:
-    """Возвращает конверсию воронки в процентах: конверсии / посетители * 100."""
+    """Возвращает конверсию воронки в процентах.
+
+    Формула: конверсии / посетители * 100.
+    """
     if not isinstance(conversions, int) or not isinstance(visitors, int):
         raise TypeError("Входные данные должны быть целыми числами")
     if visitors == 0:
